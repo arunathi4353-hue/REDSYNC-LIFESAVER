@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>RedSync-LifeSaver - Sign Up</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+  <div class="container">
+    <div class="logo-header">
+      <i class="fas fa-heartbeat" style="font-size: 3rem; color: #d32f2f;"></i>
+      <h1>Join RedSync-LifeSaver</h1>
+      <p class="tagline">Be a hero in someone's story</p>
+    </div>
+    
+    <div class="signup-card">
+      <h2>Create Account</h2>
+      <input type="text" id="signupName" placeholder="Full Name" required>
+      <input type="email" id="signupEmail" placeholder="Email Address" required>
+      <input type="password" id="signupPassword" placeholder="Password (min. 6 characters)" required>
+      
+      <select id="userRole" class="role-select">
+        <option value="" disabled selected>Select Your Role</option>
+        <option value="blood_donor">Blood Donor</option>
+        <option value="food_donor">Food Donor</option>
+        <option value="volunteer">Volunteer</option>
+        <option value="recipient">Recipient</option>
+        <option value="all">All of the above</option>
+      </select>
+      
+      <button onclick="signup()" class="btn-signup">
+        <i class="fas fa-user-plus"></i> Create Account
+      </button>
+      <p class="switch-link">Already have an account? <a href="index.html">Sign In</a></p>
+    </div>
+    
+    <div class="benefits">
+      <h3>Why Join Us?</h3>
+      <ul>
+        <li><i class="fas fa-check-circle"></i> Save lives through blood donation</li>
+        <li><i class="fas fa-check-circle"></i> Reduce food waste, feed the hungry</li>
+        <li><i class="fas fa-check-circle"></i> Join a community of volunteers</li>
+        <li><i class="fas fa-check-circle"></i> Get help when you need it</li>
+      </ul>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

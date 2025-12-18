@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="RedSync-LifeSaver Food Rescue Service">
+    <title>Food Rescue Mission - RedSync-LifeSaver</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .service-header {
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+            padding: 60px 0;
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 5px solid #388e3c;
+        }
+        
+        .service-header h1 {
+            color: #388e3c;
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .service-tagline {
+            font-size: 1.3rem;
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .food-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+        
+        .stat-box {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(56, 142, 60, 0.1);
+            border-top: 5px solid #388e3c;
+        }
+        
+        .stat-box i {
+            font-size: 2.5rem;
+            color: #388e3c;
+            margin-bottom: 15px;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 20px;
+            margin: 40px 0;
+            justify-content: center;
+        }
+        
+        .action-btn {
+            padding: 18px 35px;
+            font-size: 1.1rem;
+            border-radius: 12px;
+            min-width: 200px;
+        }
+        
+        .donate-food-btn {
+            background: linear-gradient(135deg, #388e3c, #2e7d32);
+        }
+        
+        .request-food-btn {
+            background: linear-gradient(135deg, #f57c00, #ef6c00);
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+        
+        .info-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        .info-card h3 {
+            color: #388e3c;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: #388e3c;
+            text-decoration: none;
+            font-weight: 600;
+            margin: 20px 0;
+            padding: 10px 20px;
+            border: 2px solid #388e3c;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        
+        .back-btn:hover {
+            background: #388e3c;
+            color: white;
+        }
+        
+        .food-type-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .food-type {
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #c8e6c9;
+        }
+        
+        .collection-schedule {
+            background: #fff8e1;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px 0;
+            border-left: 5px solid #ffb300;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <header class="navbar-header">
+        <div class="navbar-container">
+            <div class="site-branding">
+                <i class="fas fa-heartbeat"></i>
+                <h1>RedSync-LifeSaver</h1>
+            </div>
+            <nav class="navbar">
+                <ul class="nav-list">
+                    <li><a href="redsync.html#services">Services</a></li>
+                    <li><a href="redsync.html#about">About Us</a></li>
+                    <li><a href="redsync.html#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="user-info">
+                <!-- Will be populated by JavaScript -->
+            </div>
+        </div>
+    </header>
+
+    <!-- Service Header -->
+    <div class="service-header">
+        <div class="main-container">
+            <a href="redsync.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </a>
+            <h1><i class="fas fa-utensils"></i> Food Rescue Mission</h1>
+            <p class="service-tagline">Donate excess food from events to orphanages and shelters. Reduce waste while feeding the hungry.</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        <!-- Food Rescue Stats -->
+        <div class="food-stats">
+            <div class="stat-box">
+                <i class="fas fa-utensils"></i>
+                <div class="stat-number" id="mealsServed">45,892</div>
+                <div class="stat-label">Meals Served</div>
+            </div>
+            <div class="stat-box">
+                <i class="fas fa-weight-hanging"></i>
+                <div class="stat-number" id="foodRescued">12.5 tons</div>
+                <div class="stat-label">Food Rescued</div>
+            </div>
+            <div class="stat-box">
+                <i class="fas fa-home"></i>
+                <div class="stat-number" id="sheltersServed">124</div>
+                <div class="stat-label">Shelters Served</div>
+            </div>
+            <div class="stat-box">
+                <i class="fas fa-users"></i>
+                <div class="stat-number" id="volunteersActive">356</div>
+                <div class="stat-label">Active Volunteers</div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <button class="action-btn donate-food-btn" onclick="openFoodDonationForm()">
+                <i class="fas fa-hand-holding-heart"></i> Donate Food
+            </button>
+            <button class="action-btn request-food-btn" onclick="openFoodRequestForm()">
+                <i class="fas fa-hands-helping"></i> Request Food Support
+            </button>
+        </div>
+
+        <!-- Food Donation Form -->
+        <div id="foodDonationForm" style="display: none;">
+            <section class="form-section">
+                <h2><i class="fas fa-hand-holding-heart"></i> Donate Food</h2>
+                <form id="foodDonationFormDetails">
+                    <div class="form-group">
+                        <label>Organization/Event Name:</label>
+                        <input type="text" id="donorOrg" placeholder="Enter organization or event name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Contact Person:</label>
+                        <input type="text" id="donorContact" placeholder="Enter contact person name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Contact Number:</label>
+                        <input type="tel" id="donorPhone" placeholder="Enter 10-digit mobile number" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Event Location:</label>
+                        <input type="text" id="eventLocation" placeholder="Enter event address" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Type of Food:</label>
+                        <div class="food-type-grid">
+                            <label class="food-type">
+                                <input type="checkbox" name="foodType" value="vegetarian">
+                                <i class="fas fa-carrot"></i> Vegetarian
+                            </label>
+                            <label class="food-type">
+                                <input type="checkbox" name="foodType" value="non-vegetarian">
+                                <i class="fas fa-drumstick-bite"></i> Non-Vegetarian
+                            </label>
+                            <label class="food-type">
+                                <input type="checkbox" name="foodType" value="packaged">
+                                <i class="fas fa-box"></i> Packaged Food
+                            </label>
+                            <label class="food-type">
+                                <input type="checkbox" name="foodType" value="fresh">
+                                <i class="fas fa-leaf"></i> Fresh Produce
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Quantity (Number of people):</label>
+                        <input type="number" id="foodQuantity" min="10" max="1000" placeholder="Estimate number of people it can serve" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Pickup Date & Time:</label>
+                        <input type="datetime-local" id="pickupTime" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Special Instructions:</label>
+                        <textarea id="foodInstructions" placeholder="Any special handling instructions, dietary restrictions, etc."></textarea>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn primary">
+                            <i class="fas fa-save"></i> Submit Donation
+                        </button>
+                        <button type="button" class="btn secondary" onclick="closeFoodDonationForm()">
+                            <i class="fas fa-times"></i> Cancel
+                        </button>
+                    </div>
+                </form>
+            </section>
+        </div>
+
+        <!-- Food Request Form -->
+        <div id="foodRequestForm" style="display: none;">
+            <section class="form-section">
+                <h2><i class="fas fa-hands-helping"></i> Request Food Support</h2>
+                <form id="foodRequestFormDetails">
+                    <div class="form-group">
+                        <label>Organization/Shelter Name:</label>
+                        <input type="text" id="shelterName" placeholder="Enter organization name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Type of Organization:</label>
+                        <select id="orgType" required>
+                            <option value="" disabled selected>Select Organization Type</option>
+                            <option value="orphanage">Orphanage</option>
+                            <option value="oldage">Old Age Home</option>
+                            <option value="shelter">Homeless Shelter</option>
+                            <option value="ngo">NGO</option>
+                            <option value="hospital">Hospital</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Number of Beneficiaries:</label>
+                        <input type="number" id="beneficiaryCount" min="1" max="500" placeholder="Enter number of people" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Contact Person:</label>
+                        <input type="text" id="shelterContact" placeholder="Enter contact person name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Contact Number:</label>
+                        <input type="tel" id="shelterPhone" placeholder="Enter 10-digit mobile number" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Organization Location:</label>
+                        <input type="text" id="shelterLocation" placeholder="Enter organization address" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Preferred Food Type:</label>
+                        <select id="preferredFood" required>
+                            <option value="" disabled selected>Select Preferred Food Type</option>
+                            <option value="vegetarian">Vegetarian Only</option>
+                            <option value="non-vegetarian">Non-Vegetarian</option>
+                            <option value="both">Both</option>
+                            <option value="packaged">Packaged Food Only</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Urgency Level:</label>
+                        <select id="foodUrgency" required>
+                            <option value="normal">Normal (Within 3 days)</option>
+                            <option value="urgent">Urgent (Within 24 hours)</option>
+                            <option value="emergency">Emergency (Immediate)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Special Requirements:</label>
+                        <textarea id="specialRequirements" placeholder="Any dietary restrictions, medical conditions, etc."></textarea>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn primary">
+                            <i class="fas fa-paper-plane"></i> Submit Request
+                        </button>
+                        <button type="button" class="btn secondary" onclick="closeFoodRequestForm()">
+                            <i class="fas fa-times"></i> Cancel
+                        </button>
+                    </div>
+                </form>
+            </section>
+        </div>
+
+        <!-- Collection Schedule -->
+        <div class="collection-schedule">
+            <h3><i class="fas fa-calendar-alt"></i> Regular Collection Schedule</h3>
+            <p>Our food collection vans operate daily across the city. Here are our regular pickup times:</p>
+            <ul>
+                <li><strong>Morning:</strong> 9:00 AM - 11:00 AM (Hotels & Restaurants)</li>
+                <li><strong>Afternoon:</strong> 2:00 PM - 4:00 PM (Corporate Offices)</li>
+                <li><strong>Evening:</strong> 6:00 PM - 8:00 PM (Weddings & Events)</li>
+                <li><strong>Night:</strong> 10:00 PM - 12:00 AM (Late Night Events)</li>
+            </ul>
+            <p><i class="fas fa-info-circle"></i> For emergency food collections, call our hotline: +91 98765 43212</p>
+        </div>
+
+        <!-- Information Grid -->
+        <div class="info-grid">
+            <div class="info-card">
+                <h3><i class="fas fa-check-circle"></i> What We Accept</h3>
+                <ul>
+                    <li>Freshly cooked meals (within 4 hours)</li>
+                    <li>Packaged & canned food</li>
+                    <li>Fresh fruits & vegetables</li>
+                    <li>Bakery items (same day)</li>
+                    <li>Dairy products (properly stored)</li>
+                    <li>Dry food grains & pulses</li>
+                </ul>
+            </div>
+            
+            <div class="info-card">
+                <h3><i class="fas fa-ban"></i> What We Don't Accept</h3>
+                <ul>
+                    <li>Leftover food > 4 hours old</li>
+                    <li>Opened food packages</li>
+                    <li>Spoiled or rotten food</li>
+                    <li>Alcohol or tobacco products</li>
+                    <li>Food without proper packaging</li>
+                    <li>Medicated or special diet food</li>
+                </ul>
+            </div>
+            
+            <div class="info-card">
+                <h3><i class="fas fa-shield-alt"></i> Safety Standards</h3>
+                <ul>
+                    <li>Temperature-controlled transport</li>
+                    <li>Food safety certified handlers</li>
+                    <li>Hygienic packaging materials</li>
+                    <li>Regular quality checks</li>
+                    <li>COVID-19 safety protocols</li>
+                    <li>Partner kitchen inspections</li>
+                </ul>
+            </div>
+            
+            <div class="info-card">
+                <h3><i class="fas fa-handshake"></i> Our Partners</h3>
+                <ul>
+                    <li>5-star Hotels & Restaurants</li>
+                    <li>Corporate Cafeterias</li>
+                    <li>Wedding Planners</li>
+                    <li>Catering Services</li>
+                    <li>Food Manufacturers</li>
+                    <li>Supermarkets & Stores</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Recent Donations -->
+        <section>
+            <h2><i class="fas fa-history"></i> Recent Food Donations</h2>
+            <div class="card-grid" id="recentDonations">
+                <!-- Will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Impact Stories -->
+        <section>
+            <h2><i class="fas fa-heart"></i> Impact Stories</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <div style="padding: 20px;">
+                        <h3>Little Angels Orphanage</h3>
+                        <p>"Thanks to RedSync, our children get nutritious meals daily. The food quality is excellent!"</p>
+                        <p class="testimonial-author">- Sister Mary, Manager</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div style="padding: 20px;">
+                        <h3>City Homeless Shelter</h3>
+                        <p>"We serve 200+ homeless people daily. RedSync's consistent support has been a blessing."</p>
+                        <p class="testimonial-author">- Mr. Sharma, Director</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div style="padding: 20px;">
+                        <h3>Taj Palace Hotel</h3>
+                        <p>"Donating our excess banquet food through RedSync gives us immense satisfaction."</p>
+                        <p class="testimonial-author">- Chef Raj, Executive Chef</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <p><i class="fas fa-envelope"></i> Food Rescue Helpline: food@redsync-lifesaver.org</p>
+            <p><i class="fas fa-phone"></i> Emergency Food Request: +91 98765 43212</p>
+            <p><i class="fas fa-map-marker-alt"></i> Food Distribution Center: 789 Service Lane, Mumbai, India</p>
+            <p>&copy; <span class="current-year">2025</span> RedSync-LifeSaver Food Rescue Mission</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Form Toggle Functions
+        function openFoodDonationForm() {
+            document.getElementById('foodDonationForm').style.display = 'block';
+            document.getElementById('foodRequestForm').style.display = 'none';
+            window.scrollTo({top: document.getElementById('foodDonationForm').offsetTop - 100, behavior: 'smooth'});
+        }
+        
+        function closeFoodDonationForm() {
+            document.getElementById('foodDonationForm').style.display = 'none';
+        }
+        
+        function openFoodRequestForm() {
+            document.getElementById('foodRequestForm').style.display = 'block';
+            document.getElementById('foodDonationForm').style.display = 'none';
+            window.scrollTo({top: document.getElementById('foodRequestForm').offsetTop - 100, behavior: 'smooth'});
+        }
+        
+        function closeFoodRequestForm() {
+            document.getElementById('foodRequestForm').style.display = 'none';
+        }
+        
+        // Form Submission
+        document.getElementById('foodDonationFormDetails')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your food donation! Our team will contact you for pickup details.');
+            this.reset();
+            closeFoodDonationForm();
+        });
+        
+        document.getElementById('foodRequestFormDetails')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Food support request submitted! Our team will contact you within 24 hours.');
+            this.reset();
+            closeFoodRequestForm();
+        });
+        
+        // Load Recent Donations
+        window.addEventListener('load', function() {
+            const donationsContainer = document.getElementById('recentDonations');
+            if (donationsContainer) {
+                const recentDonations = [
+                    { donor: 'Grand Hyatt Hotel', foodType: 'Banquet Food', quantity: '150 people', time: '2 hours ago' },
+                    { donor: 'Infosys Cafeteria', foodType: 'Lunch Meals', quantity: '200 people', time: '5 hours ago' },
+                    { donor: 'Wedding - Sharma Family', foodType: 'Wedding Feast', quantity: '300 people', time: 'Yesterday' },
+                    { donor: 'Big Bazaar Store', foodType: 'Packaged Food', quantity: '100 kg', time: '2 days ago' }
+                ];
+                
+                donationsContainer.innerHTML = recentDonations.map(donation => `
+                    <div class="card">
+                        <div style="padding: 20px; text-align: center;">
+                            <div style="font-size: 3rem; color: #388e3c; margin-bottom: 10px;">
+                                <i class="fas fa-hotel"></i>
+                            </div>
+                            <h3>${donation.donor}</h3>
+                            <p><strong>Food Type:</strong> ${donation.foodType}</p>
+                            <p><strong>Quantity:</strong> ${donation.quantity}</p>
+                            <p><strong>Time:</strong> ${donation.time}</p>
+                            <p style="color: #4caf50; font-weight: bold;">
+                                <i class="fas fa-check-circle"></i> Successfully Delivered
+                            </p>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        });
+    </script>
+</body>
+</html>

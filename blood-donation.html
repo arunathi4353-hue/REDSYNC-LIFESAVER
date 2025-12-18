@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="RedSync-LifeSaver Blood Donation Service">
+    <title>Blood Donation Network - RedSync-LifeSaver</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .service-header {
+            background: linear-gradient(135deg, #ffebee, #ffcdd2);
+            padding: 60px 0;
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 5px solid #d32f2f;
+        }
+        
+        .service-header h1 {
+            color: #d32f2f;
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .service-tagline {
+            font-size: 1.3rem;
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .donation-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+        
+        .stat-box {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(211, 47, 47, 0.1);
+            border-top: 5px solid #d32f2f;
+        }
+        
+        .stat-box i {
+            font-size: 2.5rem;
+            color: #d32f2f;
+            margin-bottom: 15px;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 20px;
+            margin: 40px 0;
+            justify-content: center;
+        }
+        
+        .action-btn {
+            padding: 18px 35px;
+            font-size: 1.1rem;
+            border-radius: 12px;
+            min-width: 200px;
+        }
+        
+        .donate-btn {
+            background: linear-gradient(135deg, #d32f2f, #b71c1c);
+        }
+        
+        .request-btn {
+            background: linear-gradient(135deg, #388e3c, #2e7d32);
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+        
+        .info-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        .info-card h3 {
+            color: #d32f2f;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: #d32f2f;
+            text-decoration: none;
+            font-weight: 600;
+            margin: 20px 0;
+            padding: 10px 20px;
+            border: 2px solid #d32f2f;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        
+        .back-btn:hover {
+            background: #d32f2f;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <header class="navbar-header">
+        <div class="navbar-container">
+            <div class="site-branding">
+                <i class="fas fa-heartbeat"></i>
+                <h1>RedSync-LifeSaver</h1>
+            </div>
+            <nav class="navbar">
+                <ul class="nav-list">
+                    <li><a href="redsync.html#services">Services</a></li>
+                    <li><a href="redsync.html#about">About Us</a></li>
+                    <li><a href="redsync.html#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="user-info">
+                <!-- Will be populated by JavaScript -->
+            </div>
+        </div>
+    </header>
+
+    <!-- Service Header -->
+    <div class="service-header">
+        <div class="main-container">
+            <a href="redsync.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </a>
+            <h1><i class="fas fa-tint"></i> Blood Donation Network</h1>
+            <p class="service-tagline">Connect blood donors with recipients instantly. Save lives in emergency situations through our real-time matching system.</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        <!-- Donation Stats -->
+        <div class="donation-stats">
+            <div class="stat-box">
+                <i class="fas fa-users"></i>
+                <div class="stat-number" id="donorsCount">1,247</div>
+                <div class="stat-label">Active Donors</div>
+            </div>
+            <div class="stat-box">
+                <i class="fas fa-heartbeat"></i>
+                <div class="stat-number" id="livesSaved">5,892</div>
+                <div class="stat-label">Lives Saved</div>
+            </div>
+            <div class="stat-box">
+                <i class="fas fa-bolt"></i>
+                <div class="stat-number" id="emergencyMatches">342</div>
+                <div class="stat-label">Emergency Matches</div>
+            </div>
+            <div class="stat-box">
+                <i class="fas fa-clock"></i>
+                <div class="stat-number" id="avgResponse">24 min</div>
+                <div class="stat-label">Avg. Response Time</div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <button class="action-btn donate-btn" onclick="openDonorForm()">
+                <i class="fas fa-hand-holding-heart"></i> Register as Donor
+            </button>
+            <button class="action-btn request-btn" onclick="openRequestForm()">
+                <i class="fas fa-hand-holding-medical"></i> Request Blood
+            </button>
+        </div>
+
+        <!-- Donor Form (Hidden by default) -->
+        <div id="donorForm" style="display: none;">
+            <section class="form-section">
+                <h2><i class="fas fa-user-plus"></i> Register as Blood Donor</h2>
+                <form id="donorRegistrationForm">
+                    <div class="form-group">
+                        <label>Full Name:</label>
+                        <input type="text" id="donorName" placeholder="Enter your full name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Blood Group:</label>
+                        <select id="donorBloodGroup" required>
+                            <option value="" disabled selected>Select Your Blood Group</option>
+                            <option>A+</option>
+                            <option>A-</option>
+                            <option>B+</option>
+                            <option>B-</option>
+                            <option>O+</option>
+                            <option>O-</option>
+                            <option>AB+</option>
+                            <option>AB-</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Last Donation Date:</label>
+                        <input type="date" id="lastDonation" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Contact Number:</label>
+                        <input type="tel" id="donorPhone" placeholder="Enter 10-digit mobile number" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Location:</label>
+                        <input type="text" id="donorLocation" placeholder="Enter your city/location" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Any Medical Conditions?</label>
+                        <textarea id="medicalConditions" placeholder="Mention any medical conditions or allergies"></textarea>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn primary">
+                            <i class="fas fa-save"></i> Register as Donor
+                        </button>
+                        <button type="button" class="btn secondary" onclick="closeDonorForm()">
+                            <i class="fas fa-times"></i> Cancel
+                        </button>
+                    </div>
+                </form>
+            </section>
+        </div>
+
+        <!-- Request Form (Hidden by default) -->
+        <div id="requestForm" style="display: none;">
+            <section class="form-section">
+                <h2><i class="fas fa-hand-holding-medical"></i> Request Blood</h2>
+                <form id="bloodRequestForm">
+                    <div class="form-group">
+                        <label>Patient Name:</label>
+                        <input type="text" id="patientName" placeholder="Enter patient name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Required Blood Group:</label>
+                        <select id="requiredBloodGroup" required>
+                            <option value="" disabled selected>Select Required Blood Group</option>
+                            <option>A+</option>
+                            <option>A-</option>
+                            <option>B+</option>
+                            <option>B-</option>
+                            <option>O+</option>
+                            <option>O-</option>
+                            <option>AB+</option>
+                            <option>AB-</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Units Required:</label>
+                        <input type="number" id="unitsRequired" min="1" max="10" placeholder="Enter units required" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Urgency Level:</label>
+                        <select id="urgencyLevel" required>
+                            <option value="normal">Normal (Within 48 hours)</option>
+                            <option value="urgent">Urgent (Within 24 hours)</option>
+                            <option value="emergency">Emergency (Immediate)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Hospital Name:</label>
+                        <input type="text" id="hospitalName" placeholder="Enter hospital name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Hospital Location:</label>
+                        <input type="text" id="hospitalLocation" placeholder="Enter hospital address" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Contact Person:</label>
+                        <input type="text" id="contactPerson" placeholder="Enter contact person name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Contact Number:</label>
+                        <input type="tel" id="contactNumber" placeholder="Enter contact number" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Additional Information:</label>
+                        <textarea id="additionalInfo" placeholder="Any additional information about the patient"></textarea>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn primary">
+                            <i class="fas fa-paper-plane"></i> Submit Request
+                        </button>
+                        <button type="button" class="btn secondary" onclick="closeRequestForm()">
+                            <i class="fas fa-times"></i> Cancel
+                        </button>
+                    </div>
+                </form>
+            </section>
+        </div>
+
+        <!-- Information Grid -->
+        <div class="info-grid">
+            <div class="info-card">
+                <h3><i class="fas fa-question-circle"></i> Who Can Donate?</h3>
+                <ul>
+                    <li>Age: 18-65 years</li>
+                    <li>Weight: Minimum 50 kg</li>
+                    <li>Hemoglobin: Minimum 12.5 g/dL</li>
+                    <li>Good general health</li>
+                    <li>No infectious diseases</li>
+                    <li>Last donation: 3+ months ago</li>
+                </ul>
+            </div>
+            
+            <div class="info-card">
+                <h3><i class="fas fa-shield-alt"></i> Safety Measures</h3>
+                <ul>
+                    <li>Sterile, single-use needles</li>
+                    <li>Qualified medical staff</li>
+                    <li>Pre-donation health screening</li>
+                    <li>Post-donation care</li>
+                    <li>Regular equipment sterilization</li>
+                    <li>COVID-19 safety protocols</li>
+                </ul>
+            </div>
+            
+            <div class="info-card">
+                <h3><i class="fas fa-history"></i> Donation Process</h3>
+                <ol>
+                    <li>Registration & Health Check</li>
+                    <li>Medical Screening</li>
+                    <li>Blood Donation (10-15 mins)</li>
+                    <li>Rest & Refreshments</li>
+                    <li>Certificate Issuance</li>
+                    <li>Follow-up Care</li>
+                </ol>
+            </div>
+            
+            <div class="info-card">
+                <h3><i class="fas fa-heart"></i> Health Benefits</h3>
+                <ul>
+                    <li>Reduces risk of heart disease</li>
+                    <li>Burns calories (650 per donation)</li>
+                    <li>Stimulates blood cell production</li>
+                    <li>Free health checkup</li>
+                    <li>Psychological satisfaction</li>
+                    <li>Saves up to 3 lives</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Available Donors -->
+        <section>
+            <h2><i class="fas fa-search"></i> Available Donors in Your Area</h2>
+            <div class="card-grid" id="availableDonors">
+                <!-- Will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section>
+            <h2><i class="fas fa-question-circle"></i> Frequently Asked Questions</h2>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <h3>How often can I donate blood?</h3>
+                    <p>You can donate whole blood every 3 months (90 days) for males and 4 months (120 days) for females.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Does blood donation hurt?</h3>
+                    <p>You may feel a slight pinch when the needle is inserted, but the donation itself is painless.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>How long does it take?</h3>
+                    <p>The entire process takes about 45-60 minutes, with the actual donation taking only 8-10 minutes.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Can I donate if I have tattoos?</h3>
+                    <p>Yes, after 6 months if done at licensed facilities, and 12 months if done elsewhere.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <p><i class="fas fa-envelope"></i> Blood Donation Helpline: blood@redsync-lifesaver.org</p>
+            <p><i class="fas fa-phone"></i> Emergency Blood Request: +91 98765 43211</p>
+            <p><i class="fas fa-map-marker-alt"></i> Blood Bank: 456 Medical Street, Mumbai, India</p>
+            <p>&copy; <span class="current-year">2025</span> RedSync-LifeSaver Blood Donation Network</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Form Toggle Functions
+        function openDonorForm() {
+            document.getElementById('donorForm').style.display = 'block';
+            document.getElementById('requestForm').style.display = 'none';
+            window.scrollTo({top: document.getElementById('donorForm').offsetTop - 100, behavior: 'smooth'});
+        }
+        
+        function closeDonorForm() {
+            document.getElementById('donorForm').style.display = 'none';
+        }
+        
+        function openRequestForm() {
+            document.getElementById('requestForm').style.display = 'block';
+            document.getElementById('donorForm').style.display = 'none';
+            window.scrollTo({top: document.getElementById('requestForm').offsetTop - 100, behavior: 'smooth'});
+        }
+        
+        function closeRequestForm() {
+            document.getElementById('requestForm').style.display = 'none';
+        }
+        
+        // Form Submission
+        document.getElementById('donorRegistrationForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for registering as a blood donor! We will contact you shortly.');
+            this.reset();
+            closeDonorForm();
+        });
+        
+        document.getElementById('bloodRequestForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Blood request submitted successfully! Our team will contact you within 30 minutes.');
+            this.reset();
+            closeRequestForm();
+        });
+        
+        // Load Available Donors
+        window.addEventListener('load', function() {
+            const donorsContainer = document.getElementById('availableDonors');
+            if (donorsContainer) {
+                const sampleDonors = [
+                    { name: 'Rajesh Kumar', bloodGroup: 'O+', location: 'Mumbai Central', lastDonation: '3 months ago', available: true },
+                    { name: 'Priya Sharma', bloodGroup: 'A-', location: 'Andheri West', lastDonation: '4 months ago', available: true },
+                    { name: 'Amit Patel', bloodGroup: 'B+', location: 'Bandra', lastDonation: '2 months ago', available: true },
+                    { name: 'Sneha Reddy', bloodGroup: 'AB+', location: 'Thane', lastDonation: '5 months ago', available: true }
+                ];
+                
+                donorsContainer.innerHTML = sampleDonors.map(donor => `
+                    <div class="card">
+                        <div style="padding: 20px; text-align: center;">
+                            <div style="font-size: 3rem; color: #d32f2f; margin-bottom: 10px;">
+                                <i class="fas fa-user-circle"></i>
+                            </div>
+                            <h3>${donor.name}</h3>
+                            <p><strong>Blood Group:</strong> ${donor.bloodGroup}</p>
+                            <p><strong>Location:</strong> ${donor.location}</p>
+                            <p><strong>Last Donation:</strong> ${donor.lastDonation}</p>
+                            <p style="color: #4caf50; font-weight: bold;">
+                                <i class="fas fa-check-circle"></i> Available for Donation
+                            </p>
+                            <button class="btn-card" onclick="requestDonor('${donor.name}')">
+                                <i class="fas fa-phone"></i> Request Donor
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        });
+        
+        function requestDonor(donorName) {
+            alert(`Request sent to ${donorName}. They will contact you shortly.`);
+        }
+    </script>
+</body>
+</html>

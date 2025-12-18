@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="RedSync-LifeSaver Volunteer Hub">
+    <title>Volunteer Hub - RedSync-LifeSaver</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .service-header {
+            background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+            padding: 60px 0;
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 5px solid #f57c00;
+        }
+        
+        .service-header h1 {
+            color: #f57c00;
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .service-tagline {
+            font-size: 1.3rem;
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .volunteer-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+        
+        .stat-box {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(245, 124, 0, 0.1);
+            border-top: 5px solid #f57c00;
+        }
+        
+        .stat-box i {
+            font-size: 2.5rem;
+            color: #f57c00;
+            margin-bottom: 15px;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 20px;
+            margin: 40px 0;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .action-btn {
+            padding: 18px 35px;
+            font-size: 1.1rem;
+            border-radius: 12px;
+            min-width: 200px;
+            border: none;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .register-volunteer-btn {
+            background: linear-gradient(135deg, #f57c00, #ef6c00);
+        }
+        
+        .find-events-btn {
+            background: linear-gradient(135deg, #7b1fa2, #6a1b9a);
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+        
+        .info-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        .info-card h3 {
+            color: #f57c00;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: #f57c00;
+            text-decoration: none;
+            font-weight: 600;
+            margin: 20px 0;
+            padding: 10px 20px;
+            border: 2px solid #f57c00;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        
+        .back-btn:hover {
+            background: #f57c00;
+            color: white;
+        }
+        
+        .role-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .role-card {
+            background: #fff3e0;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #ffe0b2;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .role-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(245, 124, 0, 0.2);
+        }
+        
+        .role-card.selected {
+            background: #f57c00;
+            color: white;
+            border-color: #f57c00;
+        }
+        
+        .event-calendar {
+            background: #e3f2fd;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px 0;
+            border-left: 5px solid #1976d2;
+        }
+        
+        .event-list {
+            margin: 20px 0;
+        }
+        
+        .event-item {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 10px;
+            border-left: 4px solid #f57c00;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .event-details {
+            flex: 1;
+        }
+        
+        .event-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .volunteer-form {
+            display: none;
+            margin: 40px 0;
+        }
+        
+        .volunteer-form.active {
+            display: block;
+        }
+        
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 10px 0;
+        }
+        
+        .skill-tag {
+            background: #e3f2fd;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .skill-tag.selected {
+            background: #1976d2;
+            color: white;
+        }
+        
+        .testimonial-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-left: 5px solid #f57c00;
+        }
+        
+        .volunteer-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: #e8f5e9;
+            color: #388e3c;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <header class="navbar-header">
+        <div class="navbar-container">
+            <div class="site-branding">
+                <i class="fas fa-heartbeat"></i>
+                <h1>RedSync-LifeSaver</h1>
+            </div>
+            <nav class="navbar">
+                <ul class="nav-list">
+                    <li><a href="redsync.html#services">Services</a></li>
+                    <li><a href="redsync.html#about">About Us</a></li>
+                    <li><a href="redsync.html#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="user-info">
+                <!-- Will be populated by JavaScript -->
+            </div>
+        </div>
+    </header>
+
+    <!-- Service Header -->
+    <div class="service-header">
+        <div class="main-container">
+            <a href="redsync.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </a>
+            <h1><i class="fas fa-hands-helping"></i> Volunteer Hub</h1>
+            <p class="service-tagline">Join our community of volunteers for social welfare activities, events, and emergency response.</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        <!-- Volunteer Stats -->
+        <div class="volunteer-stats">
+            <div class="stat-box">
+                <i class="fas fa-users"></i>
+                <div class="stat-number" id="totalVolunteers">2,547</div>
+                <div class="stat-label">Active Volunteers</div>
+            </div>
+            <div class="stat-box">
+                <i class="fas fa-clock"></i>
+                <div class="stat-number" id="hoursContributed">45,892</div>
+                <div class="stat-label">Hours Contributed</div>
+            </div>
+            <div class="stat-box">
+                <i class="fas fa-calendar-check"></i>
+                <div class="stat-number" id="eventsCompleted">324</div>
+                <div class="stat-label">Events Completed</div>
+            </div>
+            <div class="stat-box">
+                <i class="fas fa-map-marker-alt"></i>
+                <div class="stat-number" id="citiesCovered">24</div>
+                <div class="stat-label">Cities Covered</div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <button class="action-btn register-volunteer-btn" onclick="openVolunteerForm()">
+                <i class="fas fa-user-plus"></i> Register as Volunteer
+            </button>
+            <button class="action-btn find-events-btn" onclick="scrollToEvents()">
+                <i class="fas fa-calendar-alt"></i> Find Events
+            </button>
+        </div>
+
+        <!-- Volunteer Registration Form -->
+        <div id="volunteerForm" class="volunteer-form">
+            <section class="form-section">
+                <h2><i class="fas fa-user-plus"></i> Volunteer Registration</h2>
+                <form id="volunteerRegistrationForm">
+                    <div class="form-group">
+                        <label>Full Name:</label>
+                        <input type="text" id="volunteerName" placeholder="Enter your full name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Email Address:</label>
+                        <input type="email" id="volunteerEmail" placeholder="Enter your email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Contact Number:</label>
+                        <input type="tel" id="volunteerPhone" placeholder="Enter 10-digit mobile number" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Age:</label>
+                        <input type="number" id="volunteerAge" min="18" max="70" placeholder="Enter your age" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Location/City:</label>
+                        <input type="text" id="volunteerLocation" placeholder="Enter your city" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Select Volunteer Roles:</label>
+                        <div class="role-grid">
+                            <div class="role-card" onclick="toggleRole(this)" data-role="blood_drive">
+                                <i class="fas fa-tint fa-2x"></i>
+                                <h4>Blood Drive</h4>
+                                <p>Help in blood donation camps</p>
+                            </div>
+                            <div class="role-card" onclick="toggleRole(this)" data-role="food_distribution">
+                                <i class="fas fa-utensils fa-2x"></i>
+                                <h4>Food Distribution</h4>
+                                <p>Distribute food to shelters</p>
+                            </div>
+                            <div class="role-card" onclick="toggleRole(this)" data-role="event_management">
+                                <i class="fas fa-calendar fa-2x"></i>
+                                <h4>Event Management</h4>
+                                <p>Organize charity events</p>
+                            </div>
+                            <div class="role-card" onclick="toggleRole(this)" data-role="emergency_response">
+                                <i class="fas fa-ambulance fa-2x"></i>
+                                <h4>Emergency Response</h4>
+                                <p>Respond to urgent situations</p>
+                            </div>
+                            <div class="role-card" onclick="toggleRole(this)" data-role="fundraising">
+                                <i class="fas fa-hand-holding-usd fa-2x"></i>
+                                <h4>Fundraising</h4>
+                                <p>Help raise funds for causes</p>
+                            </div>
+                            <div class="role-card" onclick="toggleRole(this)" data-role="social_media">
+                                <i class="fas fa-share-alt fa-2x"></i>
+                                <h4>Social Media</h4>
+                                <p>Manage social media campaigns</p>
+                            </div>
+                        </div>
+                        <input type="hidden" id="selectedRoles">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Your Skills:</label>
+                        <div class="skill-tags">
+                            <span class="skill-tag" onclick="toggleSkill(this)">First Aid</span>
+                            <span class="skill-tag" onclick="toggleSkill(this)">Cooking</span>
+                            <span class="skill-tag" onclick="toggleSkill(this)">Driving</span>
+                            <span class="skill-tag" onclick="toggleSkill(this)">Counselling</span>
+                            <span class="skill-tag" onclick="toggleSkill(this)">Photography</span>
+                            <span class="skill-tag" onclick="toggleSkill(this)">Public Speaking</span>
+                            <span class="skill-tag" onclick="toggleSkill(this)">Medical Knowledge</span>
+                            <span class="skill-tag" onclick="toggleSkill(this)">Event Planning</span>
+                            <span class="skill-tag" onclick="toggleSkill(this)">Fundraising</span>
+                            <span class="skill-tag" onclick="toggleSkill(this)">Social Media</span>
+                        </div>
+                        <input type="hidden" id="selectedSkills">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Availability:</label>
+                        <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                            <label><input type="checkbox" name="availability" value="weekdays"> Weekdays</label>
+                            <label><input type="checkbox" name="availability" value="weekends"> Weekends</label>
+                            <label><input type="checkbox" name="availability" value="mornings"> Mornings</label>
+                            <label><input type="checkbox" name="availability" value="evenings"> Evenings</label>
+                            <label><input type="checkbox" name="availability" value="emergency"> Emergency On-call</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Why do you want to volunteer?</label>
+                        <textarea id="volunteerMotivation" placeholder="Share your motivation for volunteering..." rows="4"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Previous Volunteer Experience (if any):</label>
+                        <textarea id="previousExperience" placeholder="Describe any previous volunteer experience..." rows="3"></textarea>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn primary">
+                            <i class="fas fa-save"></i> Register as Volunteer
+                        </button>
+                        <button type="button" class="btn secondary" onclick="closeVolunteerForm()">
+                            <i class="fas fa-times"></i> Cancel
+                        </button>
+                    </div>
+                </form>
+            </section>
+        </div>
+
+        <!-- Available Volunteer Roles -->
+        <section>
+            <h2><i class="fas fa-briefcase"></i> Available Volunteer Roles</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3><i class="fas fa-tint"></i> Blood Drive Coordinator</h3>
+                    <p>Organize and manage blood donation camps in your area. Help save lives by coordinating donors and medical teams.</p>
+                    <p><strong>Time Commitment:</strong> 8-10 hours/month</p>
+                    <p><strong>Requirements:</strong> Good communication skills</p>
+                    <button class="btn-card" onclick="openVolunteerForm()">Apply Now</button>
+                </div>
+                
+                <div class="info-card">
+                    <h3><i class="fas fa-utensils"></i> Food Distribution Volunteer</h3>
+                    <p>Help collect and distribute food to shelters and orphanages. Ensure food reaches those who need it most.</p>
+                    <p><strong>Time Commitment:</strong> 4-6 hours/week</p>
+                    <p><strong>Requirements:</strong> Valid driving license (optional)</p>
+                    <button class="btn-card" onclick="openVolunteerForm()">Apply Now</button>
+                </div>
+                
+                <div class="info-card">
+                    <h3><i class="fas fa-ambulance"></i> Emergency Response Volunteer</h3>
+                    <p>Be part of our emergency response team. Help during natural disasters and medical emergencies.</p>
+                    <p><strong>Time Commitment:</strong> On-call basis</p>
+                    <p><strong>Requirements:</strong> First aid training preferred</p>
+                    <button class="btn-card" onclick="openVolunteerForm()">Apply Now</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Upcoming Events -->
+        <section id="upcomingEvents">
+            <h2><i class="fas fa-calendar-alt"></i> Upcoming Volunteer Events</h2>
+            <div class="event-calendar">
+                <h3><i class="fas fa-calendar-day"></i> This Week's Events</h3>
+                <div class="event-list">
+                    <div class="event-item">
+                        <div class="event-details">
+                            <h4>Blood Donation Camp - Marine Lines</h4>
+                            <p><i class="far fa-calendar"></i> Date: Dec 20, 2025 | <i class="far fa-clock"></i> Time: 9 AM - 5 PM</p>
+                            <p><i class="fas fa-map-marker-alt"></i> Location: Marine Lines Community Center</p>
+                            <p><strong>Volunteers Needed:</strong> 15 | <strong>Registered:</strong> 8</p>
+                        </div>
+                        <div class="event-actions">
+                            <button class="btn-card" onclick="registerForEvent('Blood Donation Camp')">
+                                <i class="fas fa-user-plus"></i> Join
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="event-item">
+                        <div class="event-details">
+                            <h4>Food Distribution Drive - Dharavi</h4>
+                            <p><i class="far fa-calendar"></i> Date: Dec 21, 2025 | <i class="far fa-clock"></i> Time: 2 PM - 6 PM</p>
+                            <p><i class="fas fa-map-marker-alt"></i> Location: Dharavi Shelter Home</p>
+                            <p><strong>Volunteers Needed:</strong> 10 | <strong>Registered:</strong> 5</p>
+                        </div>
+                        <div class="event-actions">
+                            <button class="btn-card" onclick="registerForEvent('Food Distribution Drive')">
+                                <i class="fas fa-user-plus"></i> Join
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="event-item">
+                        <div class="event-details">
+                            <h4>Volunteer Training Session</h4>
+                            <p><i class="far fa-calendar"></i> Date: Dec 22, 2025 | <i class="far fa-clock"></i> Time: 10 AM - 1 PM</p>
+                            <p><i class="fas fa-map-marker-alt"></i> Location: RedSync HQ, Bandra</p>
+                            <p><strong>Volunteers Needed:</strong> 25 | <strong>Registered:</strong> 18</p>
+                        </div>
+                        <div class="event-actions">
+                            <button class="btn-card" onclick="registerForEvent('Volunteer Training')">
+                                <i class="fas fa-user-plus"></i> Join
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Volunteer Benefits -->
+        <section>
+            <h2><i class="fas fa-award"></i> Volunteer Benefits</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3><i class="fas fa-certificate"></i> Certificates</h3>
+                    <p>Receive official volunteer certificates for your contributions. Valuable for resumes and college applications.</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3><i class="fas fa-users"></i> Networking</h3>
+                    <p>Connect with like-minded individuals and professionals. Build meaningful relationships in the social sector.</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3><i class="fas fa-graduation-cap"></i> Training</h3>
+                    <p>Free training sessions in first aid, event management, communication skills, and emergency response.</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3><i class="fas fa-heart"></i> Personal Growth</h3>
+                    <p>Develop leadership skills, empathy, and a sense of purpose. Make a real difference in people's lives.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Volunteer Testimonials -->
+        <section>
+            <h2><i class="fas fa-comment-alt"></i> Volunteer Stories</h2>
+            
+            <div class="testimonial-card">
+                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+                    <div style="font-size: 2.5rem; color: #f57c00;">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <div>
+                        <h3>Priya Sharma</h3>
+                        <div style="display: flex; flex-wrap: wrap; gap: 5px;">
+                            <span class="volunteer-badge"><i class="fas fa-star"></i> 2 years</span>
+                            <span class="volunteer-badge"><i class="fas fa-clock"></i> 150+ hours</span>
+                            <span class="volunteer-badge"><i class="fas fa-trophy"></i> Top Volunteer</span>
+                        </div>
+                    </div>
+                </div>
+                <p>"Volunteering with RedSync has been life-changing. I've helped organize 12 blood donation camps and seen firsthand how we save lives. The training and support are exceptional!"</p>
+            </div>
+            
+            <div class="testimonial-card">
+                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+                    <div style="font-size: 2.5rem; color: #f57c00;">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <div>
+                        <h3>Rajesh Kumar</h3>
+                        <div style="display: flex; flex-wrap: wrap; gap: 5px;">
+                            <span class="volunteer-badge"><i class="fas fa-star"></i> 1 year</span>
+                            <span class="volunteer-badge"><i class="fas fa-clock"></i> 80+ hours</span>
+                            <span class="volunteer-badge"><i class="fas fa-ambulance"></i> Emergency Team</span>
+                        </div>
+                    </div>
+                </div>
+                <p>"As an emergency response volunteer, I've been part of critical situations where every second counts. The coordination and training provided by RedSync are outstanding. We're not just volunteers; we're lifesavers."</p>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section>
+            <h2><i class="fas fa-question-circle"></i> Frequently Asked Questions</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3><i class="fas fa-clock"></i> Time Commitment</h3>
+                    <p><strong>Q: How much time do I need to commit?</strong></p>
+                    <p>A: You can volunteer as little as 4 hours per month or as much as you want. We're flexible!</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3><i class="fas fa-graduation-cap"></i> Training</h3>
+                    <p><strong>Q: Do I need prior experience?</strong></p>
+                    <p>A: No! We provide all necessary training. Just bring your enthusiasm to help.</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3><i class="fas fa-calendar"></i> Scheduling</h3>
+                    <p><strong>Q: Can I choose when to volunteer?</strong></p>
+                    <p>A: Yes! You can select events based on your availability and interests.</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3><i class="fas fa-certificate"></i> Recognition</h3>
+                    <p><strong>Q: Do volunteers get certificates?</strong></p>
+                    <p>A: Yes! All volunteers receive certificates and recognition for their service hours.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <p><i class="fas fa-envelope"></i> Volunteer Coordinator: volunteer@redsync-lifesaver.org</p>
+            <p><i class="fas fa-phone"></i> Volunteer Helpline: +91 98765 43213</p>
+            <p><i class="fas fa-map-marker-alt"></i> Volunteer Center: 101 Service Road, Mumbai, India</p>
+            <p>&copy; <span class="current-year">2025</span> RedSync-LifeSaver Volunteer Hub</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Volunteer Hub Specific Functions
+        function openVolunteerForm() {
+            document.getElementById('volunteerForm').classList.add('active');
+            window.scrollTo({top: document.getElementById('volunteerForm').offsetTop - 100, behavior: 'smooth'});
+        }
+        
+        function closeVolunteerForm() {
+            document.getElementById('volunteerForm').classList.remove('active');
+        }
+        
+        function scrollToEvents() {
+            document.getElementById('upcomingEvents').scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+        
+        function toggleRole(element) {
+            element.classList.toggle('selected');
+            updateSelectedRoles();
+        }
+        
+        function toggleSkill(element) {
+            element.classList.toggle('selected');
+            updateSelectedSkills();
+        }
+        
+        function updateSelectedRoles() {
+            const selectedRoles = document.querySelectorAll('.role-card.selected');
+            const roleValues = Array.from(selectedRoles).map(role => role.getAttribute('data-role'));
+            document.getElementById('selectedRoles').value = roleValues.join(',');
+        }
+        
+        function updateSelectedSkills() {
+            const selectedSkills = document.querySelectorAll('.skill-tag.selected');
+            const skillValues = Array.from(selectedSkills).map(skill => skill.textContent);
+            document.getElementById('selectedSkills').value = skillValues.join(',');
+        }
+        
+        function registerForEvent(eventName) {
+            const user = JSON.parse(localStorage.getItem('loggedInUser'));
+            if (!user) {
+                alert('Please login first to register for events!');
+                window.location.href = 'index.html';
+                return;
+            }
+            alert(`Thank you for registering for "${eventName}"! Our coordinator will contact you with details.`);
+        }
+        
+        // Form Submission
+        document.getElementById('volunteerRegistrationForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const user = JSON.parse(localStorage.getItem('loggedInUser'));
+            if (!user) {
+                alert('Please login first to register as a volunteer!');
+                window.location.href = 'index.html';
+                return;
+            }
+            
+            alert('Thank you for registering as a volunteer! Our volunteer coordinator will contact you within 48 hours.');
+            this.reset();
+            
+            // Clear selections
+            document.querySelectorAll('.role-card.selected').forEach(card => card.classList.remove('selected'));
+            document.querySelectorAll('.skill-tag.selected').forEach(tag => tag.classList.remove('selected'));
+            
+            closeVolunteerForm();
+        });
+        
+        // Initialize page
+        window.addEventListener('load', function() {
+            // Check authentication
+            const user = JSON.parse(localStorage.getItem('loggedInUser'));
+            const userInfoElement = document.querySelector('.user-info');
+            
+            if (user && userInfoElement) {
+                userInfoElement.innerHTML = `
+                    <span class="welcome-msg">Welcome, ${user.name}!</span>
+                    <button class="btn-logout" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                `;
+            } else if (!user && !window.location.pathname.includes('index.html')) {
+                window.location.href = 'index.html';
+            }
+            
+            // Set current year
+            const yearElements = document.querySelectorAll('.current-year');
+            yearElements.forEach(el => {
+                el.textContent = new Date().getFullYear();
+            });
+        });
+        
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('loggedInUser');
+                alert('You have been logged out successfully.');
+                window.location.href = 'index.html';
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="RedSync-LifeSaver Admin Dashboard">
+    <title>Admin Dashboard - RedSync-LifeSaver</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --admin-primary: #2c3e50;
+            --admin-secondary: #34495e;
+            --admin-accent: #3498db;
+            --admin-success: #27ae60;
+            --admin-warning: #f39c12;
+            --admin-danger: #e74c3c;
+        }
+        
+        /* Admin Layout */
+        .admin-container {
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* Sidebar */
+        .admin-sidebar {
+            width: 250px;
+            background: var(--admin-primary);
+            color: white;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 100;
+        }
+        
+        .admin-logo {
+            padding: 25px 20px;
+            text-align: center;
+            border-bottom: 1px solid var(--admin-secondary);
+        }
+        
+        .admin-logo h2 {
+            margin: 10px 0;
+            color: white;
+        }
+        
+        .admin-nav {
+            padding: 20px 0;
+        }
+        
+        .admin-nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px 25px;
+            color: #ecf0f1;
+            text-decoration: none;
+            transition: all 0.3s;
+            border-left: 4px solid transparent;
+        }
+        
+        .admin-nav-item:hover {
+            background: var(--admin-secondary);
+            color: white;
+            border-left-color: var(--admin-accent);
+        }
+        
+        .admin-nav-item.active {
+            background: var(--admin-secondary);
+            color: white;
+            border-left-color: var(--admin-accent);
+        }
+        
+        .admin-nav-item i {
+            width: 20px;
+            text-align: center;
+        }
+        
+        /* Main Content */
+        .admin-main {
+            flex: 1;
+            margin-left: 250px;
+            background: #f5f6fa;
+        }
+        
+        .admin-header {
+            background: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+        
+        .admin-content {
+            padding: 30px;
+        }
+        
+        /* Stats Cards */
+        .admin-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .admin-stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: transform 0.3s;
+        }
+        
+        .admin-stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        
+        .users-icon { background: #e3f2fd; color: #1976d2; }
+        .blood-icon { background: #ffebee; color: #d32f2f; }
+        .food-icon { background: #e8f5e9; color: #388e3c; }
+        .volunteer-icon { background: #fff3e0; color: #f57c00; }
+        
+        .stat-info h3 {
+            margin: 0;
+            font-size: 0.9rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin: 5px 0;
+        }
+        
+        .stat-trend {
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .trend-up { color: var(--admin-success); }
+        .trend-down { color: var(--admin-danger); }
+        
+        /* Tables */
+        .admin-table-container {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+        
+        .admin-table-header {
+            padding: 20px 25px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .admin-table th {
+            background: #f8f9fa;
+            padding: 15px 20px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--admin-primary);
+            border-bottom: 2px solid #eee;
+        }
+        
+        .admin-table td {
+            padding: 15px 20px;
+            border-bottom: 1px solid #eee;
+            vertical-align: middle;
+        }
+        
+        .admin-table tr:hover {
+            background: #f8f9fa;
+        }
+        
+        /* User Role Badges */
+        .role-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .role-admin { background: #ffebee; color: #d32f2f; }
+        .role-donor { background: #e8f5e9; color: #388e3c; }
+        .role-volunteer { background: #fff3e0; color: #f57c00; }
+        .role-recipient { background: #f3e5f5; color: #7b1fa2; }
+        
+        /* Status Badges */
+        .status-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .status-active { background: #e8f5e9; color: #388e3c; }
+        .status-pending { background: #fff3e0; color: #f57c00; }
+        .status-inactive { background: #f5f5f5; color: #666; }
+        
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .btn-action {
+            width: 35px;
+            height: 35px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        
+        .btn-view { background: #e3f2fd; color: #1976d2; }
+        .btn-edit { background: #fff3e0; color: #f57c00; }
+        .btn-delete { background: #ffebee; color: #d32f2f; }
+        
+        .btn-action:hover {
+            transform: scale(1.1);
+        }
+        
+        /* Charts Section */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .chart-container {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .chart-placeholder {
+            height: 300px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        /* Search and Filter */
+        .admin-search-box {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .search-input {
+            flex: 1;
+            padding: 12px 20px;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            transition: border 0.3s;
+        }
+        
+        .search-input:focus {
+            border-color: var(--admin-accent);
+            outline: none;
+        }
+        
+        .filter-select {
+            padding: 12px 20px;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            background: white;
+            font-size: 0.95rem;
+            min-width: 180px;
+        }
+        
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            padding: 25px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-body {
+            padding: 25px;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+        }
+        
+        /* User Details */
+        .user-details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        
+        .detail-group {
+            margin-bottom: 20px;
+        }
+        
+        .detail-label {
+            font-size: 0.85rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+        
+        .detail-value {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--admin-primary);
+        }
+        
+        /* Quick Stats */
+        .quick-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .quick-stat {
+            text-align: center;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+            margin-top: 30px;
+        }
+        
+        .page-btn {
+            width: 40px;
+            height: 40px;
+            border: 1px solid #eee;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        
+        .page-btn.active {
+            background: var(--admin-accent);
+            color: white;
+            border-color: var(--admin-accent);
+        }
+        
+        .page-btn:hover:not(.active) {
+            background: #f8f9fa;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .admin-sidebar {
+                width: 70px;
+            }
+            
+            .admin-main {
+                margin-left: 70px;
+            }
+            
+            .admin-nav-item span {
+                display: none;
+            }
+            
+            .admin-nav-item {
+                justify-content: center;
+                padding: 15px;
+            }
+            
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .user-details-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .admin-stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .admin-table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .admin-search-box {
+                flex-direction: column;
+            }
+            
+            .filter-select {
+                min-width: 100%;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .admin-stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Admin Dashboard Container -->
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="admin-logo">
+                <i class="fas fa-user-shield fa-2x"></i>
+                <h2>Admin Panel</h2>
+                <p style="font-size: 0.8rem; opacity: 0.7;">RedSync-LifeSaver</p>
+            </div>
+            
+            <nav class="admin-nav">
+                <a href="#dashboard" class="admin-nav-item active" onclick="showSection('dashboard')">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#users" class="admin-nav-item" onclick="showSection('users')">
+                    <i class="fas fa-users"></i>
+                    <span>All Users</span>
+                </a>
+                <a href="#blood" class="admin-nav-item" onclick="showSection('blood')">
+                    <i class="fas fa-tint"></i>
+                    <span>Blood Donations</span>
+                </a>
+                <a href="#food" class="admin-nav-item" onclick="showSection('food')">
+                    <i class="fas fa-utensils"></i>
+                    <span>Food Donations</span>
+                </a>
+                <a href="#volunteers" class="admin-nav-item" onclick="showSection('volunteers')">
+                    <i class="fas fa-hands-helping"></i>
+                    <span>Volunteers</span>
+                </a>
+                <a href="#requests" class="admin-nav-item" onclick="showSection('requests')">
+                    <i class="fas fa-clipboard-list"></i>
+                    <span>All Requests</span>
+                </a>
+                <a href="#analytics" class="admin-nav-item" onclick="showSection('analytics')">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Analytics</span>
+                </a>
+                <a href="#settings" class="admin-nav-item" onclick="showSection('settings')">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+                <div style="padding: 20px; margin-top: 30px; border-top: 1px solid var(--admin-secondary);">
+                    <a href="redsync.html" class="admin-nav-item">
+                        <i class="fas fa-arrow-left"></i>
+                        <span>Back to Site</span>
+                    </a>
+                    <a href="#" class="admin-nav-item" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </a>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Header -->
+            <header class="admin-header">
+                <div>
+                    <h1 style="margin: 0; color: var(--admin-primary);">Admin Dashboard</h1>
+                    <p style="margin: 5px 0 0; color: #666; font-size: 0.9rem;">
+                        <i class="far fa-calendar-alt"></i> 
+                        <span id="currentDateTime"></span>
+                    </p>
+                </div>
+                <div style="display: flex; align-items: center; gap: 20px;">
+                    <div style="text-align: right;">
+                        <p style="margin: 0; font-weight: 600;" id="adminName">Loading...</p>
+                        <p style="margin: 0; font-size: 0.85rem; color: #666;">Administrator</p>
+                    </div>
+                    <div style="width: 45px; height: 45px; border-radius: 50%; background: var(--admin-accent); 
+                              display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem;">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="admin-content">
+                <!-- Dashboard Section -->
+                <section id="dashboard-section" class="admin-section">
+                    <!-- Stats Overview -->
+                    <div class="admin-stats-grid">
+                        <div class="admin-stat-card">
+                            <div class="stat-icon users-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Total Users</h3>
+                                <div class="stat-number" id="totalUsers">0</div>
+                                <div class="stat-trend trend-up">
+                                    <i class="fas fa-arrow-up"></i> 12% this month
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="admin-stat-card">
+                            <div class="stat-icon blood-icon">
+                                <i class="fas fa-tint"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Blood Donations</h3>
+                                <div class="stat-number" id="totalBloodDonations">0</div>
+                                <div class="stat-trend trend-up">
+                                    <i class="fas fa-arrow-up"></i> 8% this month
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="admin-stat-card">
+                            <div class="stat-icon food-icon">
+                                <i class="fas fa-utensils"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Food Donations</h3>
+                                <div class="stat-number" id="totalFoodDonations">0</div>
+                                <div class="stat-trend trend-up">
+                                    <i class="fas fa-arrow-up"></i> 15% this month
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="admin-stat-card">
+                            <div class="stat-icon volunteer-icon">
+                                <i class="fas fa-hands-helping"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Active Volunteers</h3>
+                                <div class="stat-number" id="activeVolunteers">0</div>
+                                <div class="stat-trend trend-up">
+                                    <i class="fas fa-arrow-up"></i> 5% this month
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div style="background: white; padding: 25px; border-radius: 12px; margin-bottom: 30px;">
+                        <h3 style="margin-top: 0; color: var(--admin-primary);">Quick Actions</h3>
+                        <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                            <button class="btn primary" onclick="showSection('users')">
+                                <i class="fas fa-user-plus"></i> Add New User
+                            </button>
+                            <button class="btn primary" onclick="generateReport()">
+                                <i class="fas fa-file-export"></i> Generate Report
+                            </button>
+                            <button class="btn primary" onclick="showSection('analytics')">
+                                <i class="fas fa-chart-bar"></i> View Analytics
+                            </button>
+                            <button class="btn primary" onclick="sendBulkNotification()">
+                                <i class="fas fa-bell"></i> Send Notification
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="admin-table-container">
+                        <div class="admin-table-header">
+                            <h3 style="margin: 0; color: var(--admin-primary);">Recent Activity</h3>
+                            <button class="btn secondary" onclick="refreshActivities()">
+                                <i class="fas fa-sync-alt"></i> Refresh
+                            </button>
+                        </div>
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>User</th>
+                                    <th>Activity</th>
+                                    <th>Type</th>
+                                    <th>Time</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentActivities">
+                                <!-- Will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Users Section -->
+                <section id="users-section" class="admin-section" style="display: none;">
+                    <div class="admin-search-box">
+                        <input type="text" class="search-input" placeholder="Search users by name, email, or role..." 
+                               onkeyup="filterUsers()" id="userSearch">
+                        <select class="filter-select" onchange="filterUsers()" id="userRoleFilter">
+                            <option value="">All Roles</option>
+                            <option value="admin">Admin</option>
+                            <option value="blood_donor">Blood Donor</option>
+                            <option value="food_donor">Food Donor</option>
+                            <option value="volunteer">Volunteer</option>
+                            <option value="recipient">Recipient</option>
+                        </select>
+                        <select class="filter-select" onchange="filterUsers()" id="userStatusFilter">
+                            <option value="">All Status</option>
+                            <option value="active">Active</option>
+                            <option value="pending">Pending</option>
+                            <option value="inactive">Inactive</option>
+                        </select>
+                    </div>
+
+                    <div class="admin-table-container">
+                        <div class="admin-table-header">
+                            <h3 style="margin: 0; color: var(--admin-primary);">All Users</h3>
+                            <div>
+                                <button class="btn primary" onclick="exportUsers()">
+                                    <i class="fas fa-download"></i> Export CSV
+                                </button>
+                                <button class="btn primary" onclick="openAddUserModal()" style="margin-left: 10px;">
+                                    <i class="fas fa-plus"></i> Add User
+                                </button>
+                            </div>
+                        </div>
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Role</th>
+                                    <th>Phone</th>
+                                    <th>Joined Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTableBody">
+                                <!-- Will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="pagination" id="usersPagination">
+                        <!-- Will be populated by JavaScript -->
+                    </div>
+                </section>
+
+                <!-- Blood Donations Section -->
+                <section id="blood-section" class="admin-section" style="display: none;">
+                    <div class="admin-stats-grid">
+                        <div class="admin-stat-card">
+                            <div class="stat-icon blood-icon">
+                                <i class="fas fa-tint"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Total Donations</h3>
+                                <div class="stat-number" id="bloodDonationCount">0</div>
+                            </div>
+                        </div>
+                        
+                        <div class="admin-stat-card">
+                            <div class="stat-icon blood-icon">
+                                <i class="fas fa-heartbeat"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Lives Saved</h3>
+                                <div class="stat-number" id="livesSavedCount">0</div>
+                            </div>
+                        </div>
+                        
+                        <div class="admin-stat-card">
+                            <div class="stat-icon blood-icon">
+                                <i class="fas fa-ambulance"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Emergency Requests</h3>
+                                <div class="stat-number" id="emergencyRequestsCount">0</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="admin-table-container">
+                        <div class="admin-table-header">
+                            <h3 style="margin: 0; color: var(--admin-primary);">Blood Donation Records</h3>
+                        </div>
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Donor</th>
+                                    <th>Blood Group</th>
+                                    <th>Units</th>
+                                    <th>Donation Date</th>
+                                    <th>Location</th>
+                                    <th>Recipient</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bloodDonationsTable">
+                                <!-- Will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Food Donations Section -->
+                <section id="food-section" class="admin-section" style="display: none;">
+                    <div class="admin-stats-grid">
+                        <div class="admin-stat-card">
+                            <div class="stat-icon food-icon">
+                                <i class="fas fa-utensils"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Meals Served</h3>
+                                <div class="stat-number" id="mealsServedCount">0</div>
+                            </div>
+                        </div>
+                        
+                        <div class="admin-stat-card">
+                            <div class="stat-icon food-icon">
+                                <i class="fas fa-weight-hanging"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Food Rescued</h3>
+                                <div class="stat-number" id="foodRescuedCount">0 kg</div>
+                            </div>
+                        </div>
+                        
+                        <div class="admin-stat-card">
+                            <div class="stat-icon food-icon">
+                                <i class="fas fa-home"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Shelters Served</h3>
+                                <div class="stat-number" id="sheltersServedCount">0</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="admin-table-container">
+                        <div class="admin-table-header">
+                            <h3 style="margin: 0; color: var(--admin-primary);">Food Donation Records</h3>
+                        </div>
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Donor</th>
+                                    <th>Food Type</th>
+                                    <th>Quantity</th>
+                                    <th>Pickup Date</th>
+                                    <th>Location</th>
+                                    <th>Beneficiary</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="foodDonationsTable">
+                                <!-- Will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Volunteers Section -->
+                <section id="volunteers-section" class="admin-section" style="display: none;">
+                    <div class="admin-stats-grid">
+                        <div class="admin-stat-card">
+                            <div class="stat-icon volunteer-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Total Volunteers</h3>
+                                <div class="stat-number" id="totalVolunteersCount">0</div>
+                            </div>
+                        </div>
+                        
+                        <div class="admin-stat-card">
+                            <div class="stat-icon volunteer-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Hours Contributed</h3>
+                                <div class="stat-number" id="volunteerHoursCount">0</div>
+                            </div>
+                        </div>
+                        
+                        <div class="admin-stat-card">
+                            <div class="stat-icon volunteer-icon">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Events Completed</h3>
+                                <div class="stat-number" id="eventsCompletedCount">0</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="admin-table-container">
+                        <div class="admin-table-header">
+                            <h3 style="margin: 0; color: var(--admin-primary);">Volunteer Management</h3>
+                        </div>
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Volunteer</th>
+                                    <th>Role</th>
+                                    <th>Skills</th>
+                                    <th>Hours</th>
+                                    <th>Events</th>
+                                    <th>Availability</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="volunteersTable">
+                                <!-- Will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- All Requests Section -->
+                <section id="requests-section" class="admin-section" style="display: none;">
+                    <div class="admin-table-container">
+                        <div class="admin-table-header">
+                            <h3 style="margin: 0; color: var(--admin-primary);">All Requests</h3>
+                            <select class="filter-select" onchange="filterRequests()" id="requestTypeFilter">
+                                <option value="">All Types</option>
+                                <option value="blood">Blood Donation</option>
+                                <option value="food">Food Donation</option>
+                                <option value="volunteer">Volunteer</option>
+                                <option value="request_blood">Blood Request</option>
+                                <option value="request_food">Food Request</option>
+                            </select>
+                        </div>
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Request ID</th>
+                                    <th>User</th>
+                                    <th>Type</th>
+                                    <th>Details</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="allRequestsTable">
+                                <!-- Will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Analytics Section -->
+                <section id="analytics-section" class="admin-section" style="display: none;">
+                    <div class="charts-grid">
+                        <div class="chart-container">
+                            <div class="chart-header">
+                                <h3 style="margin: 0; color: var(--admin-primary);">User Growth</h3>
+                                <select class="filter-select" style="width: auto;">
+                                    <option>Last 7 Days</option>
+                                    <option>Last 30 Days</option>
+                                    <option>Last 90 Days</option>
+                                </select>
+                            </div>
+                            <div class="chart-placeholder">
+                                <i class="fas fa-chart-line fa-2x" style="margin-right: 10px;"></i>
+                                User Growth Chart
+                            </div>
+                        </div>
+                        
+                        <div class="chart-container">
+                            <div class="chart-header">
+                                <h3 style="margin: 0; color: var(--admin-primary);">Donation Types Distribution</h3>
+                            </div>
+                            <div class="chart-placeholder">
+                                <i class="fas fa-chart-pie fa-2x" style="margin-right: 10px;"></i>
+                                Donation Distribution Chart
+                            </div>
+                        </div>
+                        
+                        <div class="chart-container">
+                            <div class="chart-header">
+                                <h3 style="margin: 0; color: var(--admin-primary);">Monthly Activity</h3>
+                            </div>
+                            <div class="chart-placeholder">
+                                <i class="fas fa-chart-bar fa-2x" style="margin-right: 10px;"></i>
+                                Monthly Activity Chart
+                            </div>
+                        </div>
+                        
+                        <div class="chart-container">
+                            <div class="chart-header">
+                                <h3 style="margin: 0; color: var(--admin-primary);">Geographic Distribution</h3>
+                            </div>
+                            <div class="chart-placeholder">
+                                <i class="fas fa-map-marked-alt fa-2x" style="margin-right: 10px;"></i>
+                                Geographic Distribution Map
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Settings Section -->
+                <section id="settings-section" class="admin-section" style="display: none;">
+                    <div class="admin-table-container">
+                        <div class="admin-table-header">
+                            <h3 style="margin: 0; color: var(--admin-primary);">System Settings</h3>
+                        </div>
+                        <div style="padding: 25px;">
+                            <div style="margin-bottom: 30px;">
+                                <h4 style="color: var(--admin-primary); margin-bottom: 15px;">General Settings</h4>
+                                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+                                    <div>
+                                        <label style="display: block; margin-bottom: 8px; font-weight: 600;">Site Name</label>
+                                        <input type="text" class="search-input" value="RedSync-LifeSaver">
+                                    </div>
+                                    <div>
+                                        <label style="display: block; margin-bottom: 8px; font-weight: 600;">Admin Email</label>
+                                        <input type="email" class="search-input" value="admin@redsync-lifesaver.org">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div style="margin-bottom: 30px;">
+                                <h4 style="color: var(--admin-primary); margin-bottom: 15px;">Notification Settings</h4>
+                                <div style="display: flex; flex-direction: column; gap: 15px;">
+                                    <label style="display: flex; align-items: center; gap: 10px;">
+                                        <input type="checkbox" checked> Email notifications for new registrations
+                                    </label>
+                                    <label style="display: flex; align-items: center; gap: 10px;">
+                                        <input type="checkbox" checked> SMS alerts for emergency requests
+                                    </label>
+                                    <label style="display: flex; align-items: center; gap: 10px;">
+                                        <input type="checkbox" checked> Weekly summary reports
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h4 style="color: var(--admin-primary); margin-bottom: 15px;">Data Management</h4>
+                                <div style="display: flex; gap: 15px;">
+                                    <button class="btn primary">
+                                        <i class="fas fa-database"></i> Backup Database
+                                    </button>
+                                    <button class="btn secondary">
+                                        <i class="fas fa-trash-alt"></i> Clear Old Data
+                                    </button>
+                                    <button class="btn" style="background: #d32f2f; color: white;">
+                                        <i class="fas fa-exclamation-triangle"></i> Reset System
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- User Details Modal -->
+    <div id="userModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 style="margin: 0; color: var(--admin-primary);">User Details</h3>
+                <button class="close-modal" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="userModalContent">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add User Modal -->
+    <div id="addUserModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 style="margin: 0; color: var(--admin-primary);">Add New User</h3>
+                <button class="close-modal" onclick="closeAddUserModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="addUserForm">
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-bottom: 20px;">
+                        <div>
+                            <label style="display: block; margin-bottom: 8px; font-weight: 600;">Full Name</label>
+                            <input type="text" class="search-input" required>
+                        </div>
+                        <div>
+                            <label style="display: block; margin-bottom: 8px; font-weight: 600;">Email</label>
+                            <input type="email" class="search-input" required>
+                        </div>
+                        <div>
+                            <label style="display: block; margin-bottom: 8px; font-weight: 600;">Password</label>
+                            <input type="password" class="search-input" required>
+                        </div>
+                        <div>
+                            <label style="display: block; margin-bottom: 8px; font-weight: 600;">Phone</label>
+                            <input type="tel" class="search-input">
+                        </div>
+                        <div>
+                            <label style="display: block; margin-bottom: 8px; font-weight: 600;">Role</label>
+                            <select class="search-input" required>
+                                <option value="">Select Role</option>
+                                <option value="admin">Administrator</option>
+                                <option value="blood_donor">Blood Donor</option>
+                                <option value="food_donor">Food Donor</option>
+                                <option value="volunteer">Volunteer</option>
+                                <option value="recipient">Recipient</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label style="display: block; margin-bottom: 8px; font-weight: 600;">Status</label>
+                            <select class="search-input" required>
+                                <option value="active">Active</option>
+                                <option value="pending">Pending</option>
+                                <option value="inactive">Inactive</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label style="display: block; margin-bottom: 8px; font-weight: 600;">Address</label>
+                        <textarea class="search-input" rows="3"></textarea>
+                    </div>
+                    <div style="margin-top: 30px; text-align: right;">
+                        <button type="button" class="btn secondary" onclick="closeAddUserModal()">Cancel</button>
+                        <button type="submit" class="btn primary" style="margin-left: 10px;">Add User</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Admin Dashboard JavaScript
+        const ADMIN_PASSWORD = "admin123"; // Default admin password
+        
+        // Check admin authentication
+        function checkAdminAuth() {
+            const admin = JSON.parse(localStorage.getItem('redsyncAdmin'));
+            const currentPage = window.location.pathname;
+            
+            if (currentPage.includes('admin-dashboard.html')) {
+                if (!admin) {
+                    // Show login prompt
+                    const password = prompt("Enter Admin Password:");
+                    if (password === ADMIN_PASSWORD) {
+                        // Create admin user if not exists
+                        const adminUser = {
+                            name: "Administrator",
+                            email: "admin@redsync.org",
+                            role: "admin",
+                            joinDate: new Date().toISOString()
+                        };
+                        localStorage.setItem('redsyncAdmin', JSON.stringify(adminUser));
+                        updateAdminUI();
+                    } else {
+                        alert("Invalid password! Redirecting to main site.");
+                        window.location.href = "redsync.html";
+                    }
+                } else {
+                    updateAdminUI();
+                }
+            }
+        }
+        
+        // Update admin UI
+        function updateAdminUI() {
+            const admin = JSON.parse(localStorage.getItem('redsyncAdmin'));
+            if (admin) {
+                document.getElementById('adminName').textContent = admin.name;
+                loadAllData();
+                updateDateTime();
+                setInterval(updateDateTime, 60000); // Update time every minute
+            }
+        }
+        
+        // Update date and time
+        function updateDateTime() {
+            const now = new Date();
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            };
+            document.getElementById('currentDateTime').textContent = 
+                now.toLocaleDateString('en-US', options);
+        }
+        
+        // Show section
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.admin-section').forEach(section => {
+                section.style.display = 'none';
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId + '-section').style.display = 'block';
+            
+            // Update active nav item
+            document.querySelectorAll('.admin-nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            document.querySelector(`[href="#${sectionId}"]`).classList.add('active');
+        }
+        
+        // Load all data
+        function loadAllData() {
+            loadUsers();
+            loadBloodDonations();
+            loadFoodDonations();
+            loadVolunteers();
+            loadRequests();
+            loadRecentActivities();
+            updateStats();
+        }
+        
+        // Load users
+        function loadUsers() {
+            const users = JSON.parse(localStorage.getItem('redsyncUsers')) || [];
+            const tbody = document.getElementById('usersTableBody');
+            
+            // Add admin user
+            const adminUser = JSON.parse(localStorage.getItem('redsyncAdmin'));
+            if (adminUser) {
+                users.unshift({
+                    ...adminUser,
+                    id: 'ADMIN001',
+                    phone: 'N/A',
+                    status: 'active'
+                });
+            }
+            
+            document.getElementById('totalUsers').textContent = users.length;
+            
+            let html = '';
+            users.forEach((user, index) => {
+                const roleClass = `role-${user.role || 'donor'}`;
+                const statusClass = `status-${user.status || 'active'}`;
+                
+                html += `
+                    <tr>
+                        <td>${user.id || 'USR' + (index + 1).toString().padStart(3, '0')}</td>
+                        <td>
+                            <strong>${user.name}</strong>
+                            ${user.role === 'admin' ? '<br><small style="color: #d32f2f;">Administrator</small>' : ''}
+                        </td>
+                        <td>${user.email}</td>
+                        <td><span class="role-badge ${roleClass}">${user.role || 'donor'}</span></td>
+                        <td>${user.phone || 'Not provided'}</td>
+                        <td>${user.joinDate ? new Date(user.joinDate).toLocaleDateString() : 'N/A'}</td>
+                        <td><span class="status-badge ${statusClass}">${user.status || 'active'}</span></td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-action btn-view" onclick="viewUserDetails(${index})" title="View Details">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn-action btn-edit" onclick="editUser(${index})" title="Edit User">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn-action btn-delete" onclick="deleteUser(${index})" title="Delete User" ${user.role === 'admin' ? 'disabled' : ''}>
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+            
+            tbody.innerHTML = html || '<tr><td colspan="8" style="text-align: center; padding: 40px;">No users found</td></tr>';
+            updatePagination();
+        }
+        
+        // Filter users
+        function filterUsers() {
+            const searchTerm = document.getElementById('userSearch').value.toLowerCase();
+            const roleFilter = document.getElementById('userRoleFilter').value;
+            const statusFilter = document.getElementById('userStatusFilter').value;
+            
+            const rows = document.querySelectorAll('#usersTableBody tr');
+            rows.forEach(row => {
+                const name = row.cells[1].textContent.toLowerCase();
+                const email = row.cells[2].textContent.toLowerCase();
+                const role = row.cells[3].textContent.toLowerCase();
+                const status = row.cells[6].textContent.toLowerCase();
+                
+                const matchesSearch = name.includes(searchTerm) || email.includes(searchTerm);
+                const matchesRole = !roleFilter || role.includes(roleFilter);
+                const matchesStatus = !statusFilter || status.includes(statusFilter);
+                
+                row.style.display = (matchesSearch && matchesRole && matchesStatus) ? '' : 'none';
+            });
+        }
+        
+        // View user details
+        function viewUserDetails(index) {
+            const users = JSON.parse(localStorage.getItem('redsyncUsers')) || [];
+            const user = users[index];
+            
+            const html = `
+                <div class="user-details-grid">
+                    <div class="detail-group">
+                        <div class="detail-label">Full Name</div>
+                        <div class="detail-value">${user.name}</div>
+                    </div>
+                    <div class="detail-group">
+                        <div class="detail-label">Email Address</div>
+                        <div class="detail-value">${user.email}</div>
+                    </div>
+                    <div class="detail-group">
+                        <div class="detail-label">Phone Number</div>
+                        <div class="detail-value">${user.phone || 'Not provided'}</div>
+                    </div>
+                    <div class="detail-group">
+                        <div class="detail-label">Role</div>
+                        <div class="detail-value"><span class="role-badge role-${user.role}">${user.role}</span></div>
+                    </div>
+                    <div class="detail-group">
+                        <div class="detail-label">Status</div>
+                        <div class="detail-value"><span class="status-badge status-${user.status || 'active'}">${user.status || 'active'}</span></div>
+                    </div>
+                    <div class="detail-group">
+                        <div class="detail-label">Joined Date</div>
+                        <div class="detail-value">${new Date(user.joinDate).toLocaleDateString()}</div>
+                    </div>
+                    <div class="detail-group">
+                        <div class="detail-label">Last Login</div>
+                        <div class="detail-value">${user.lastLogin ? new Date(user.lastLogin).toLocaleString() : 'Never logged in'}</div>
+                    </div>
+                    <div class="detail-group">
+                        <div class="detail-label">Address</div>
+                        <div class="detail-value">${user.address || 'Not provided'}</div>
+                    </div>
+                </div>
+                
+                <div class="quick-stats">
+                    <div class="quick-stat">
+                        <div style="font-size: 1.5rem; font-weight: bold; color: #d32f2f;">${user.donations || 0}</div>
+                        <div style="font-size: 0.8rem; color: #666;">Donations</div>
+                    </div>
+                    <div class="quick-stat">
+                        <div style="font-size: 1.5rem; font-weight: bold; color: #f57c00;">${user.volunteerHours || 0}</div>
+                        <div style="font-size: 0.8rem; color: #666;">Volunteer Hours</div>
+                    </div>
+                    <div class="quick-stat">
+                        <div style="font-size: 1.5rem; font-weight: bold; color: #388e3c;">${user.requests || 0}</div>
+                        <div style="font-size: 0.8rem; color: #666;">Requests</div>
+                    </div>
+                    <div class="quick-stat">
+                        <div style="font-size: 1.5rem; font-weight: bold; color: #7b1fa2;">${Math.floor((new Date() - new Date(user.joinDate)) / (1000 * 60 * 60 * 24))}</div>
+                        <div style="font-size: 0.8rem; color: #666;">Days Active</div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('userModalContent').innerHTML = html;
+            document.getElementById('userModal').style.display = 'flex';
+        }
+        
+        // Edit user
+        function editUser(index) {
+            alert('Edit user functionality will be implemented soon!');
+        }
+        
+        // Delete user
+        function deleteUser(index) {
+            if (confirm('Are you sure you want to delete this user?')) {
+                const users = JSON.parse(localStorage.getItem('redsyncUsers')) || [];
+                users.splice(index, 1);
+                localStorage.setItem('redsyncUsers', JSON.stringify(users));
+                loadUsers();
+                updateStats();
+            }
+        }
+        
+        // Open add user modal
+        function openAddUserModal() {
+            document.getElementById('addUserModal').style.display = 'flex';
+        }
+        
+        // Close add user modal
+        function closeAddUserModal() {
+            document.getElementById('addUserModal').style.display = 'none';
+        }
+        
+        // Add user form submission
+        document.getElementById('addUserForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const users = JSON.parse(localStorage.getItem('redsyncUsers')) || [];
+            const newUser = {
+                name: this.querySelector('input[type="text"]').value,
+                email: this.querySelector('input[type="email"]').value,
+                password: this.querySelector('input[type="password"]').value,
+                phone: this.querySelector('input[type="tel"]').value,
+                role: this.querySelector('select').value,
+                status: this.querySelectorAll('select')[1].value,
+                address: this.querySelector('textarea').value,
+                joinDate: new Date().toISOString(),
+                donations: 0,
+                volunteerHours: 0,
+                requests: 0
+            };
+            
+            users.push(newUser);
+            localStorage.setItem('redsyncUsers', JSON.stringify(users));
+            
+            alert('User added successfully!');
+            closeAddUserModal();
+            loadUsers();
+            updateStats();
+            this.reset();
+        });
+        
+        // Close modal
+        function closeModal() {
+            document.getElementById('userModal').style.display = 'none';
+        }
+        
+        // Load blood donations
+        function loadBloodDonations() {
+            const donations = JSON.parse(localStorage.getItem('bloodDonations')) || [
+                { donor: 'Rajesh Kumar', bloodGroup: 'O+', units: 1, date: '2025-12-15', location: 'City Hospital', recipient: 'Anil Sharma', status: 'Completed' },
+                { donor: 'Priya Singh', bloodGroup: 'A-', units: 2, date: '2025-12-14', location: 'Blood Bank', recipient: 'Emergency Case', status: 'Completed' },
+                { donor: 'Amit Patel', bloodGroup: 'B+', units: 1, date: '2025-12-13', location: 'RedSync Camp', recipient: 'Not specified', status: 'Pending' }
+            ];
+            
+            document.getElementById('bloodDonationCount').textContent = donations.length;
+            document.getElementById('livesSavedCount').textContent = donations.reduce((sum, d) => sum + d.units, 0) * 3;
+            document.getElementById('emergencyRequestsCount').textContent = donations.filter(d => d.recipient === 'Emergency Case').length;
+            
+            const tbody = document.getElementById('bloodDonationsTable');
+            let html = '';
+            donations.forEach((donation, index) => {
+                html += `
+                    <tr>
+                        <td>${donation.donor}</td>
+                        <td><strong>${donation.bloodGroup}</strong></td>
+                        <td>${donation.units} unit(s)</td>
+                        <td>${donation.date}</td>
+                        <td>${donation.location}</td>
+                        <td>${donation.recipient}</td>
+                        <td><span class="status-badge ${donation.status === 'Completed' ? 'status-active' : 'status-pending'}">${donation.status}</span></td>
+                    </tr>
+                `;
+            });
+            
+            tbody.innerHTML = html || '<tr><td colspan="7" style="text-align: center; padding: 40px;">No blood donation records</td></tr>';
+        }
+        
+        // Load food donations
+        function loadFoodDonations() {
+            const donations = JSON.parse(localStorage.getItem('foodDonations')) || [
+                { donor: 'Grand Hyatt', foodType: 'Banquet Food', quantity: '150 meals', date: '2025-12-16', location: 'Marine Lines', beneficiary: 'Little Angels Orphanage', status: 'Delivered' },
+                { donor: 'Infosys Cafeteria', foodType: 'Lunch Meals', quantity: '200 meals', date: '2025-12-15', location: 'Powai', beneficiary: 'City Homeless Shelter', status: 'Delivered' },
+                { donor: 'Wedding Event', foodType: 'Wedding Feast', quantity: '300 meals', date: '2025-12-14', location: 'Juhu', beneficiary: 'Multiple Shelters', status: 'In Progress' }
+            ];
+            
+            document.getElementById('mealsServedCount').textContent = donations.reduce((sum, d) => {
+                const meals = parseInt(d.quantity) || 0;
+                return sum + meals;
+            }, 0);
+            document.getElementById('foodRescuedCount').textContent = (donations.length * 25) + ' kg';
+            document.getElementById('sheltersServedCount').textContent = new Set(donations.map(d => d.beneficiary)).size;
+            
+            const tbody = document.getElementById('foodDonationsTable');
+            let html = '';
+            donations.forEach(donation => {
+                html += `
+                    <tr>
+                        <td>${donation.donor}</td>
+                        <td>${donation.foodType}</td>
+                        <td>${donation.quantity}</td>
+                        <td>${donation.date}</td>
+                        <td>${donation.location}</td>
+                        <td>${donation.beneficiary}</td>
+                        <td><span class="status-badge ${donation.status === 'Delivered' ? 'status-active' : donation.status === 'In Progress' ? 'status-pending' : 'status-inactive'}">${donation.status}</span></td>
+                    </tr>
+                `;
+            });
+            
+            tbody.innerHTML = html || '<tr><td colspan="7" style="text-align: center; padding: 40px;">No food donation records</td></tr>';
+        }
+        
+        // Load volunteers
+        function loadVolunteers() {
+            const volunteers = JSON.parse(localStorage.getItem('volunteers')) || [
+                { name: 'Priya Sharma', role: 'Event Coordinator', skills: 'First Aid, Public Speaking', hours: 150, events: 12, availability: 'Weekends', status: 'Active' },
+                { name: 'Rajesh Kumar', role: 'Emergency Response', skills: 'Driving, First Aid', hours: 80, events: 8, availability: 'On-call', status: 'Active' },
+                { name: 'Sneha Reddy', role: 'Food Distribution', skills: 'Driving, Logistics', hours: 60, events: 6, availability: 'Weekdays', status: 'Active' }
+            ];
+            
+            document.getElementById('totalVolunteersCount').textContent = volunteers.length;
+            document.getElementById('volunteerHoursCount').textContent = volunteers.reduce((sum, v) => sum + v.hours, 0);
+            document.getElementById('eventsCompletedCount').textContent = volunteers.reduce((sum, v) => sum + v.events, 0);
+            
+            const tbody = document.getElementById('volunteersTable');
+            let html = '';
+            volunteers.forEach((volunteer, index) => {
+                html += `
+                    <tr>
+                        <td><strong>${volunteer.name}</strong></td>
+                        <td>${volunteer.role}</td>
+                        <td>${volunteer.skills}</td>
+                        <td>${volunteer.hours} hours</td>
+                        <td>${volunteer.events}</td>
+                        <td>${volunteer.availability}</td>
+                        <td><span class="status-badge status-${volunteer.status.toLowerCase()}">${volunteer.status}</span></td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-action btn-view" onclick="viewVolunteer(${index})">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn-action btn-edit" onclick="editVolunteer(${index})">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+            
+            tbody.innerHTML = html || '<tr><td colspan="8" style="text-align: center; padding: 40px;">No volunteer records</td></tr>';
+        }
+        
+        // Load requests
+        function loadRequests() {
+            const requests = JSON.parse(localStorage.getItem('redsyncRequests')) || [
+                { id: 'REQ001', user: 'Anil Sharma', type: 'Blood Request', details: 'O+ Blood needed urgently', date: '2025-12-17', status: 'Pending' },
+                { id: 'REQ002', user: 'Orphanage Home', type: 'Food Request', details: 'Food for 50 children', date: '2025-12-16', status: 'Approved' },
+                { id: 'REQ003', user: 'Priya Singh', type: 'Volunteer Registration', details: 'Want to join as volunteer', date: '2025-12-15', status: 'Pending' }
+            ];
+            
+            const tbody = document.getElementById('allRequestsTable');
+            let html = '';
+            requests.forEach((request, index) => {
+                html += `
+                    <tr>
+                        <td>${request.id}</td>
+                        <td>${request.user}</td>
+                        <td>${request.type}</td>
+                        <td>${request.details}</td>
+                        <td>${request.date}</td>
+                        <td><span class="status-badge ${request.status === 'Approved' ? 'status-active' : 'status-pending'}">${request.status}</span></td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-action btn-view" onclick="viewRequest(${index})">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn-action btn-edit" onclick="processRequest(${index})">
+                                    <i class="fas fa-check"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+            
+            tbody.innerHTML = html || '<tr><td colspan="7" style="text-align: center; padding: 40px;">No requests found</td></tr>';
+        }
+        
+        // Load recent activities
+        function loadRecentActivities() {
+            const activities = [
+                { user: 'Priya Sharma', activity: 'Registered as volunteer', type: 'Registration', time: '2 hours ago', status: 'Completed' },
+                { user: 'Rajesh Kumar', activity: 'Blood donation request', type: 'Request', time: '4 hours ago', status: 'Pending' },
+                { user: 'Grand Hyatt', activity: 'Food donation scheduled', type: 'Donation', time: '1 day ago', status: 'Scheduled' },
+                { user: 'Anil Sharma', activity: 'Account created', type: 'Registration', time: '2 days ago', status: 'Completed' }
+            ];
+            
+            const tbody = document.getElementById('recentActivities');
+            let html = '';
+            activities.forEach(activity => {
+                html += `
+                    <tr>
+                        <td><strong>${activity.user}</strong></td>
+                        <td>${activity.activity}</td>
+                        <td>${activity.type}</td>
+                        <td>${activity.time}</td>
+                        <td><span class="status-badge ${activity.status === 'Completed' ? 'status-active' : activity.status === 'Scheduled' ? 'status-pending' : 'status-inactive'}">${activity.status}</span></td>
+                    </tr>
+                `;
+            });
+            
+            tbody.innerHTML = html;
+        }
+        
+        // Update stats
+        function updateStats() {
+            const users = JSON.parse(localStorage.getItem('redsyncUsers')) || [];
+            const donations = JSON.parse(localStorage.getItem('bloodDonations')) || [];
+            const foodDonations = JSON.parse(localStorage.getItem('foodDonations')) || [];
+            const volunteers = JSON.parse(localStorage.getItem('volunteers')) || [];
+            
+            document.getElementById('totalUsers').textContent = users.length;
+            document.getElementById('totalBloodDonations').textContent = donations.length;
+            document.getElementById('totalFoodDonations').textContent = foodDonations.length;
+            document.getElementById('activeVolunteers').textContent = volunteers.length;
+        }
+        
+        // Export users to CSV
+        function exportUsers() {
+            alert('Export feature will be implemented soon!');
+        }
+        
+        // Generate report
+        function generateReport() {
+            alert('Report generation feature will be implemented soon!');
+        }
+        
+        // Send bulk notification
+        function sendBulkNotification() {
+            alert('Notification feature will be implemented soon!');
+        }
+        
+        // Refresh activities
+        function refreshActivities() {
+            loadRecentActivities();
+            alert('Activities refreshed!');
+        }
+        
+        // Filter requests
+        function filterRequests() {
+            const typeFilter = document.getElementById('requestTypeFilter').value;
+            
+            const rows = document.querySelectorAll('#allRequestsTable tr');
+            rows.forEach(row => {
+                const type = row.cells[2].textContent.toLowerCase();
+                
+                if (!typeFilter || type.includes(typeFilter)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+        
+        // View volunteer details
+        function viewVolunteer(index) {
+            alert('View volunteer details will be implemented soon!');
+        }
+        
+        // Edit volunteer
+        function editVolunteer(index) {
+            alert('Edit volunteer will be implemented soon!');
+        }
+        
+        // View request details
+        function viewRequest(index) {
+            alert('View request details will be implemented soon!');
+        }
+        
+        // Process request
+        function processRequest(index) {
+            if (confirm('Approve this request?')) {
+                alert('Request approved successfully!');
+                loadRequests();
+            }
+        }
+        
+        // Update pagination
+        function updatePagination() {
+            const pagination = document.getElementById('usersPagination');
+            pagination.innerHTML = `
+                <button class="page-btn"><i class="fas fa-chevron-left"></i></button>
+                <button class="page-btn active">1</button>
+                <button class="page-btn">2</button>
+                <button class="page-btn">3</button>
+                <button class="page-btn"><i class="fas fa-chevron-right"></i></button>
+            `;
+        }
+        
+        // Logout
+        function logout() {
+            if (confirm('Are you sure you want to logout from admin panel?')) {
+                localStorage.removeItem('redsyncAdmin');
+                window.location.href = 'redsync.html';
+            }
+        }
+        
+        // Initialize admin dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAdminAuth();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>RedSync-LifeSaver - Sign In</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+  <div class="container">
+    <div class="logo-header">
+      <i class="fas fa-heartbeat" style="font-size: 3rem; color: #d32f2f;"></i>
+      <h1>RedSync-LifeSaver</h1>
+      <p class="tagline">Connecting Hearts, Saving Lives</p>
+    </div>
+    
+    <div class="login-card">
+      <h2>Sign In</h2>
+      <input type="email" id="signinEmail" placeholder="Email Address" required>
+      <input type="password" id="signinPassword" placeholder="Password" required>
+      <button onclick="signin()" class="btn-login">
+        <i class="fas fa-sign-in-alt"></i> Login
+      </button>
+      <p class="switch-link">Don't have an account? <a href="signup.html">Sign Up</a></p>
+    </div>
+    
+    <div class="features">
+      <div class="feature">
+        <i class="fas fa-tint blood-icon"></i>
+        <h3>Blood Donation</h3>
+      </div>
+      <div class="feature">
+        <i class="fas fa-utensils food-icon"></i>
+        <h3>Food Rescue</h3>
+      </div>
+      <div class="feature">
+        <i class="fas fa-hands-helping volunteer-icon"></i>
+        <h3>Volunteer Hub</h3>
+      </div>
+    </div>
+    
+    <div class="urgent-alert">
+      <i class="fas fa-exclamation-triangle"></i>
+      <span>Urgent: O+ Blood needed at City Hospital</span>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
